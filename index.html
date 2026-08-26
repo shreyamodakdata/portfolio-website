@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shreya Modak | Computer Science & Engineering Student</title>
+
+    <meta name="description"
+        content="Portfolio of Shreya Modak, a Computer Science and Engineering student interested in full-stack development and Python programming.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --bg-secondary: #f7f8fc;
+            --text: #171717;
+            --text-light: #666666;
+            --primary: #6c63ff;
+            --primary-dark: #5148e5;
+            --border: #e7e7e7;
+            --card: #ffffff;
+            --shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        body.dark {
+            --bg: #0d1117;
+            --bg-secondary: #111820;
+            --text: #f5f5f5;
+            --text-light: #a9b0bb;
+            --primary: #8b83ff;
+            --primary-dark: #7068e8;
+            --border: #252d36;
+            --card: #151c24;
+            --shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================== */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        body.dark nav {
+            background: rgba(13, 17, 23, 0.88);
+        }
+
+        .nav-container {
+            height: 70px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 27px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-btn {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+            border: 1px solid var(--border);
+
+            background: var(--card);
+            color: var(--text);
+
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .menu-btn {
+            display: none;
+
+            border: none;
+            background: none;
+
+            color: var(--text);
+            font-size: 25px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           HERO
+        ========================== */
+
+        #home {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 80px;
+        }
+
+        .hero {
+            display: grid;
+
+            grid-template-columns: 1.2fr 0.8fr;
+
+            align-items: center;
+
+            gap: 60px;
+        }
+
+        .small-intro {
+            color: var(--primary);
+
+            font-weight: 700;
+
+            margin-bottom: 15px;
+
+            font-size: 15px;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 72px);
+
+            line-height: 1.05;
+
+            margin-bottom: 18px;
+
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero h2 {
+            font-size: 24px;
+
+            margin-bottom: 18px;
+
+            color: var(--text-light);
+        }
+
+        .hero p {
+            max-width: 650px;
+
+            color: var(--text-light);
+
+            font-size: 17px;
+
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 13px;
+        }
+
+        .btn {
+            display: inline-flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 12px 20px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+
+        /* =========================
+           DEVELOPER ILLUSTRATION
+        ========================== */
+
+        .developer-area {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+        .developer-card {
+            width: 330px;
+            height: 330px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(135deg,
+                rgba(108, 99, 255, 0.20),
+                rgba(108, 99, 255, 0.05));
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            position: relative;
+
+            box-shadow:
+                0 25px 70px rgba(108, 99, 255, 0.20);
+        }
+
+        .laptop {
+            width: 210px;
+            height: 135px;
+
+            background: #20242b;
+
+            border-radius: 12px 12px 5px 5px;
+
+            position: relative;
+
+            box-shadow: 0 20px 30px rgba(0,0,0,0.25);
+        }
+
+        .laptop-screen {
+            width: 185px;
+            height: 110px;
+
+            background: #111827;
+
+            border: 5px solid #303641;
+
+            border-radius: 7px;
+
+            position: absolute;
+
+            top: 10px;
+            left: 13px;
+
+            padding: 13px;
+
+            color: #8b83ff;
+
+            font-family: monospace;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        .laptop-base {
+            position: absolute;
+
+            width: 240px;
+            height: 12px;
+
+            background: #30343b;
+
+            left: -15px;
+
+            bottom: -10px;
+
+            border-radius: 0 0 10px 10px;
+        }
+
+        .developer-icon {
+            position: absolute;
+
+            top: 30px;
+            right: 35px;
+
+            width: 55px;
+            height: 55px;
+
+            border-radius: 50%;
+
+            background: var(--primary);
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            font-size: 25px;
+
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .code-icon {
+            position: absolute;
+
+            bottom: 35px;
+            left: 35px;
+
+            width: 50px;
+            height: 50px;
+
+            border-radius: 12px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            color: var(--primary);
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            font-size: 21px;
+
+            animation: float 3s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        /* =========================
+           GENERAL SECTIONS
+        ========================== */
+
+        section {
+            padding: 100px 0;
+        }
+
+        section:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            max-width: 650px;
+
+            margin: 10px auto 0;
+
+            color: var(--text-light);
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================== */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 50px;
+
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+
+            margin-bottom: 18px;
+        }
+
+        .about-info {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 15px;
+        }
+
+        .info-box {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+
+            border-color: var(--primary);
+        }
+
+        .info-box small {
+            display: block;
+
+            color: var(--text-light);
+
+            margin-bottom: 5px;
+        }
+
+        .info-box strong {
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================== */
+
+        .skills-container {
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(180px, 1fr));
+
+            gap: 18px;
+
+            max-width: 900px;
+
+            margin: auto;
+        }
+
+        .skill {
+            min-height: 115px;
+
+            padding: 20px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 10px;
+
+            text-align: center;
+
+            transition: 0.35s;
+
+            cursor: default;
+        }
+
+        .skill:hover {
+            transform: translateY(-8px) scale(1.03);
+
+            border-color: var(--primary);
+
+            box-shadow: var(--shadow);
+
+            color: var(--primary);
+        }
+
+        .skill i {
+            font-size: 30px;
+
+            color: var(--primary);
+
+            transition: 0.35s;
+        }
+
+        .skill:hover i {
+            transform: rotate(8deg) scale(1.15);
+        }
+
+        .skill span {
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           PROJECTS
+        ========================== */
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+
+            gap: 25px;
+
+            align-items: stretch;
+        }
+
+        .project-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+
+            min-width: 0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+
+            box-shadow: var(--shadow);
+        }
+
+        /* PROJECT THUMBNAILS */
+
+        .project-image {
+            height: 190px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            color: white;
+
+            font-size: 58px;
+        }
+
+        .project-image.ecommerce {
+            background:
+                linear-gradient(135deg, #6c63ff, #9d97ff);
+        }
+
+        .project-image.smart-waste {
+            background:
+                linear-gradient(135deg, #11998e, #38ef7d);
+        }
+
+        .project-image.rapid-rescue {
+            background:
+                linear-gradient(135deg, #ff416c, #ff4b2b);
+        }
+
+        .project-image::before {
+            content: "";
+
+            position: absolute;
+
+            width: 170px;
+            height: 170px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.12);
+
+            top: -60px;
+            right: -45px;
+        }
+
+        .project-image::after {
+            content: "";
+
+            position: absolute;
+
+            width: 120px;
+            height: 120px;
+
+            border-radius: 50%;
+
+            background: rgba(255,255,255,0.10);
+
+            bottom: -55px;
+            left: -35px;
+        }
+
+        .project-image i {
+            position: relative;
+
+            z-index: 2;
+
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.18));
+        }
+
+        .project-content {
+            padding: 22px;
+        }
+
+        .project-content h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+
+            font-size: 14px;
+
+            margin-bottom: 0;
+        }
+
+
+        /* =========================
+           DEVELOPMENT EXPERIENCE
+        ========================== */
+
+        .experience-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+
+            gap: 20px;
+
+            align-items: stretch;
+        }
+
+        .experience-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-6px);
+
+            border-color: var(--primary);
+
+            box-shadow: var(--shadow);
+        }
+
+        .experience-icon {
+            width: 55px;
+            height: 55px;
+
+            margin: 0 auto 18px;
+
+            border-radius: 50%;
+
+            background: rgba(108, 99, 255, 0.10);
+
+            color: var(--primary);
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            font-size: 22px;
+        }
+
+        .experience-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .experience-card p {
+            color: var(--text-light);
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           EDUCATION
+        ========================== */
+
+        .education-container {
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+        .education-card {
+            padding: 28px 30px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            margin-bottom: 18px;
+
+            transition: 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateX(5px);
+
+            border-color: var(--primary);
+        }
+
+        .education-card h3 {
+            margin-bottom: 7px;
+        }
+
+        .education-card .school {
+            color: var(--primary);
+
+            font-weight: 600;
+
+            margin-bottom: 5px;
+        }
+
+        .education-card .year {
+            font-size: 13px;
+
+            color: var(--text-light);
+
+            margin-bottom: 7px;
+        }
+
+        .education-card .percentage {
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================== */
+
+        .contact-box {
+            max-width: 750px;
+
+            margin: auto;
+
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--text-light);
+
+            margin-bottom: 25px;
+        }
+
+        .social-links {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            padding: 11px 18px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            background: var(--card);
+
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary);
+
+            border-color: var(--primary);
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            padding: 35px 0;
+
+            text-align: center;
+
+            border-top: 1px solid var(--border);
+
+            color: var(--text-light);
+
+            font-size: 13px;
+        }
+
+        .footer-name {
+            color: var(--primary);
+
+            font-weight: 700;
+        }
+
+        .footer-tagline {
+            margin-top: 7px;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================== */
+
+        @media (max-width: 1100px) {
+
+            .skills-container {
+                grid-template-columns: repeat(3, minmax(160px, 1fr));
+            }
+
+            .experience-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .developer-area {
+                order: -1;
+            }
+
+            .developer-card {
+                width: 250px;
+                height: 250px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Projects stay in one column on smaller screens */
+            .projects-grid {
+                grid-template-columns: 1fr;
+
+                max-width: 520px;
+
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+        }
+
+
+        @media (max-width: 700px) {
+
+            .nav-links {
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: var(--bg);
+
+                display: none;
+
+                flex-direction: column;
+
+                padding: 25px;
+
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .skills-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+
+                gap: 12px;
+            }
+
+            .skill {
+                min-height: 105px;
+
+                padding: 15px 8px;
+            }
+
+            .skill i {
+                font-size: 26px;
+            }
+
+            .skill span {
+                font-size: 12px;
+            }
+
+            /* Projects remain one per row */
+            .projects-grid {
+                grid-template-columns: 1fr;
+
+                gap: 22px;
+
+                max-width: 520px;
+
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .skills-container {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+
+            .project-image {
+                height: 180px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav>
+
+        <div class="container nav-container">
+
+            <a href="#home" class="logo">
+                SHREYA MODAK
+            </a>
+
+
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="#home">Home</a>
+                </li>
+
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="#skills">Skills</a>
+                </li>
+
+                <li>
+                    <a href="#projects">Projects</a>
+                </li>
+
+                <li>
+                    <a href="#experience">Experience</a>
+                </li>
+
+                <li>
+                    <a href="#education">Education</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+
+            </ul>
+
+
+            <div class="nav-actions">
+
+                <button class="theme-btn"
+                    onclick="toggleTheme()"
+                    id="themeBtn">
+
+                    🌙
+
+                </button>
+
+
+                <button class="menu-btn"
+                    onclick="toggleMenu()">
+
+                    ☰
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HOME
+    ========================== -->
+
+    <section id="home">
+
+        <div class="container hero">
+
+
+            <div>
+
+                <div class="small-intro">
+                    Hello, I'm
+                </div>
+
+
+                <h1>
+                    Shreya <span>Modak</span>
+                </h1>
+
+
+                <h2>
+                    Computer Science & Engineering Student
+                </h2>
+
+
+                <p>
+
+                    A motivated and enthusiastic Computer Science and
+                    Engineering student with an interest in full-stack
+                    development and Python programming. I enjoy building
+                    practical projects, learning new technologies and
+                    developing solutions that solve real-world problems.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <a href="#projects"
+                        class="btn btn-primary">
+
+                        View My Projects →
+
+                    </a>
+
+
+                    <a href="ShreyaModak_CV.pdf"
+                        class="btn btn-outline"
+                        download>
+
+                        📄 Download Resume
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Developer Illustration -->
+
+            <div class="developer-area">
+
+                <div class="developer-card">
+
+
+                    <div class="developer-icon">
+
+                        <i class="fa-solid fa-code"></i>
+
+                    </div>
+
+
+                    <div class="laptop">
+
+                        <div class="laptop-screen">
+
+                            &lt;code&gt;<br>
+                            &nbsp;&nbsp;build();<br>
+                            &nbsp;&nbsp;learn();<br>
+                            &nbsp;&nbsp;grow();<br>
+                            &lt;/code&gt;
+
+                        </div>
+
+
+                        <div class="laptop-base"></div>
+
+                    </div>
+
+
+                    <div class="code-icon">
+
+                        <i class="fa-brands fa-python"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section id="about">
+
+        <div class="container">
+
+
+            <div class="section-title">
+
+                <span>About Me</span>
+
+                <h2>Who I Am</h2>
+
+                <p>
+                    A little more about my background, interests and goals.
+                </p>
+
+            </div>
+
+
+            <div class="about-grid">
+
+
+                <div class="about-text">
+
+                    <p>
+
+                        I am a final-year Computer Science and Engineering
+                        student pursuing my B.Tech at Swami Vivekananda
+                        University, Barrackpore.
+
+                    </p>
+
+
+                    <p>
+
+                        I have a strong interest in full-stack development,
+                        web technologies and Python programming. I enjoy
+                        working on practical projects that allow me to
+                        strengthen my technical and problem-solving skills.
+
+                    </p>
+
+
+                    <p>
+
+                        I am currently looking for opportunities where I can
+                        apply my knowledge, gain real-world exposure, learn
+                        from experienced professionals and contribute to
+                        meaningful projects.
+
+                    </p>
+
+                </div>
+
+
+                <div class="about-info">
+
+
+                    <div class="info-box">
+
+                        <small>Degree</small>
+
+                        <strong>
+                            B.Tech CSE
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <small>University</small>
+
+                        <strong>
+                            Swami Vivekananda University
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <small>Graduation</small>
+
+                        <strong>
+                            2027
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-box">
+
+                        <small>Open To</small>
+
+                        <strong>
+                            Internships & Jobs
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         SKILLS
+    ========================== -->
+
+    <section id="skills">
+
+        <div class="container">
+
+
+            <div class="section-title">
+
+                <span>My Skills</span>
+
+                <h2>Technologies & Skills</h2>
+
+                <p>
+
+                    Technologies and tools I am learning and working with.
+
+                </p>
+
+            </div>
+
+
+            <div class="skills-container">
+
+
+                <div class="skill">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <span>
+                        Full Stack Development
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-brands fa-python"></i>
+
+                    <span>
+                        Python
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <span>
+                        Web Technologies
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-brands fa-js"></i>
+
+                    <span>
+                        JavaScript
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-solid fa-database"></i>
+
+                    <span>
+                        SQL
+                    </span>
+
+                </div>
+
+
+                <!-- Git REMOVED -->
+
+
+                <div class="skill">
+
+                    <i class="fa-brands fa-github"></i>
+
+                    <span>
+                        GitHub
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-solid fa-file-word"></i>
+
+                    <span>
+                        MS Word
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-solid fa-file-powerpoint"></i>
+
+                    <span>
+                        MS PowerPoint
+                    </span>
+
+                </div>
+
+
+                <div class="skill">
+
+                    <i class="fa-solid fa-file-excel"></i>
+
+                    <span>
+                        MS Excel
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PROJECTS
+    ========================== -->
+
+    <section id="projects">
+
+        <div class="container">
+
+
+            <div class="section-title">
+
+                <span>My Work</span>
+
+                <h2>Projects</h2>
+
+                <p>
+                    A selection of academic and personal projects.
+                </p>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+
+                <!-- PROJECT 1 -->
+
+                <a href="https://shreya-ecommerce-store.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card">
+
+                    <div class="project-image ecommerce">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <h3>
+                            E-Commerce Website
+                        </h3>
+
+
+                        <p>
+
+                            Developed an academic e-commerce website with
+                            structured product browsing and a user-friendly
+                            interface.
+
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- PROJECT 2 -->
+
+                <a href="https://shreya-smart-waste.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card">
+
+                    <div class="project-image smart-waste">
+
+                        <i class="fa-solid fa-recycle"></i>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <h3>
+                            Smart Waste
+                        </h3>
+
+
+                        <p>
+
+                            A practical web project focused on smart waste
+                            management and promoting cleaner and more
+                            sustainable communities.
+
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+
+                <!-- PROJECT 3 -->
+
+                <a href="https://shreya-rapid-rescue.netlify.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card">
+
+                    <div class="project-image rapid-rescue">
+
+                        <i class="fa-solid fa-truck-medical"></i>
+
+                    </div>
+
+
+                    <div class="project-content">
+
+                        <h3>
+                            Rapid Rescue
+                        </h3>
+
+
+                        <p>
+
+                            A responsive emergency assistance platform
+                            designed to provide quick access to rescue and
+                            emergency-related services.
+
+                        </p>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         EXPERIENCE / DEVELOPMENT
+    ========================== -->
+
+    <section id="experience">
+
+        <div class="container">
+
+
+            <div class="section-title">
+
+                <span>My Experience</span>
+
+                <h2>Development Focus</h2>
+
+                <p>
+
+                    My current areas of development, learning and
+                    professional focus.
+
+                </p>
+
+            </div>
+
+
+            <div class="experience-grid">
+
+
+                <!-- WEB DEVELOPER -->
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+
+                        <i class="fa-solid fa-code"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Web Developer
+                    </h3>
+
+
+                    <p>
+
+                        1+ Year of Hands-on Development & Project Experience.
+                        Focused on building responsive and user-friendly
+                        websites.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- FULL STACK -->
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Full-Stack Focus
+                    </h3>
+
+
+                    <p>
+
+                        Focused on developing skills across front-end and
+                        back-end technologies while building practical
+                        projects.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- PYTHON DEVELOPMENT -->
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+
+                        <i class="fa-brands fa-python"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Python Development
+                    </h3>
+
+
+                    <p>
+
+                        Learning and applying Python for programming,
+                        problem-solving, and practical projects.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- GRADUATE ENGINEER ASPIRANT -->
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                    </div>
+
+
+                    <h3>
+                        Graduate Engineer Aspirant
+                    </h3>
+
+
+                    <p>
+
+                        Preparing to begin a professional career in the
+                        technology industry after completing my B.Tech.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+
+    <section id="education">
+
+        <div class="container">
+
+
+            <div class="section-title">
+
+                <span>Education</span>
+
+                <h2>Academic Background</h2>
+
+                <p>
+                    My educational journey and academic background.
+                </p>
+
+            </div>
+
+
+            <div class="education-container">
+
+
+                <!-- BTECH -->
+
+                <div class="education-card">
+
+                    <h3>
+                        Bachelor of Technology — Computer Science & Engineering
+                    </h3>
+
+                    <div class="school">
+
+                        Swami Vivekananda University, Barrackpore,
+                        West Bengal
+
+                    </div>
+
+                    <div class="year">
+
+                        2023 – 2027
+
+                    </div>
+
+                    <div class="percentage">
+
+                        Currently pursuing
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CLASS 12 -->
+
+                <div class="education-card">
+
+                    <h3>
+                        Class 12 — CBSE
+                    </h3>
+
+                    <div class="school">
+
+                        Oriental Public School, Kalyani,
+                        West Bengal
+
+                    </div>
+
+                    <div class="year">
+
+                        2023
+
+                    </div>
+
+                    <div class="percentage">
+
+                        Percentage: 71%
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CLASS 10 -->
+
+                <div class="education-card">
+
+                    <h3>
+                        Class 10 — ICSE
+                    </h3>
+
+                    <div class="school">
+
+                        St. Joseph's School, Kanchrapara,
+                        West Bengal
+
+                    </div>
+
+                    <div class="year">
+
+                        2021
+
+                    </div>
+
+                    <div class="percentage">
+
+                        Percentage: 89.6%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section id="contact">
+
+        <div class="container">
+
+
+            <div class="section-title">
+
+                <span>Contact</span>
+
+                <h2>Let's Connect</h2>
+
+                <p>
+
+                    Interested in an opportunity or want to discuss a
+                    project? Feel free to get in touch.
+
+                </p>
+
+            </div>
+
+
+            <div class="contact-box">
+
+
+                <a href="mailto:shreyamodak9836@gmail.com"
+                    class="btn btn-primary">
+
+                    📧 Email Me
+
+                </a>
+
+
+                <div class="social-links">
+
+                    <a href="https://github.com/shreyamodakdata"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        <i class="fa-brands fa-github"></i>
+
+                        GitHub
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <div>
+
+                © 2026
+
+                <span class="footer-name">
+                    Shreya Modak
+                </span>
+
+            </div>
+
+
+            <div class="footer-tagline">
+
+                ✨ Learning. Building. Growing. Creating a better future
+                through technology.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        function toggleTheme() {
+
+            document.body.classList.toggle("dark");
+
+            const button =
+                document.getElementById("themeBtn");
+
+
+            if (document.body.classList.contains("dark")) {
+
+                button.innerHTML = "☀️";
+
+                localStorage.setItem("theme", "dark");
+
+            } else {
+
+                button.innerHTML = "🌙";
+
+                localStorage.setItem("theme", "light");
+
+            }
+
+        }
+
+
+        if (localStorage.getItem("theme") === "dark") {
+
+            document.body.classList.add("dark");
+
+            document.getElementById("themeBtn").innerHTML = "☀️";
+
+        }
+
+
+        function toggleMenu() {
+
+            document
+                .getElementById("navLinks")
+                .classList.toggle("active");
+
+        }
+
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    document
+                        .getElementById("navLinks")
+                        .classList.remove("active");
+
+                });
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
